@@ -155,7 +155,7 @@ def page_shell(title, description):
     """Head/header and footer of writing.html, re-pointed for pages one folder down."""
     page = PAGE.read_text(encoding="utf-8")
     head = page[: page.index("    <main")]
-    foot = page[page.index("    <footer>"):]
+    foot = page[page.index("    <footer"):]
     for a, b in (('href="index.html', 'href="../index.html'), ('href="writing.html"', 'href="../writing.html"'),
                  ('href="styles.css"', 'href="../styles.css"'), ('src="assets/', 'src="../assets/'),
                  ('href="assets/', 'href="../assets/')):

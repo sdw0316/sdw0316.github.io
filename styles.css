@@ -1287,10 +1287,9 @@ footer {
   gap: 6px 16px;
 }
 
+/* Same color and weight as the copyright line next to it. */
 .egg-hint {
-  color: var(--muted);
-  opacity: 0.75;
-  letter-spacing: 0.02em;
+  color: inherit;
   cursor: default;
 }
 

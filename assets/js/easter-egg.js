@@ -107,7 +107,16 @@
     toast(on ? "🎸 Side B unlocked" : "Back to research mode");
   }
 
+  // Pages without the stage (Writing) send the code on to the main page's Side B.
+  var script = document.currentScript;
+  var siteRoot = script ? new URL("../../", script.src).href : "/";
+  var hasStage = !!document.getElementById("stage");
+
   function toggle() {
+    if (!hasStage) {
+      location.href = siteRoot + "index.html#side-b";
+      return;
+    }
     setStage(!root.classList.contains("stage-mode"));
   }
 
@@ -241,5 +250,11 @@
   if (window.console && console.log) {
     console.log("%c🎸 Side B: ↑ ↑ ↓ ↓ ← → ← →, then any key (on a phone: swipe, then tap).",
       "font: 600 13px/1.6 sans-serif; color: #ff6a3d");
+  }
+
+  // Arriving from another page with the code already entered.
+  if (hasStage && location.hash === "#side-b") {
+    history.replaceState(null, "", location.pathname + location.search);
+    setStage(true);
   }
 })();
