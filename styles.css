@@ -1,3 +1,15 @@
+/* IBM Plex Sans (Latin only, one variable file for weights 400-700), served from this site.
+   Korean text falls through to the device's own Korean font, so no large Hangul web font
+   has to arrive and nothing swaps while reading. License: assets/fonts/OFL.txt */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -12,7 +24,7 @@
   --se-bg: #e4f3ea;
   --gold: #a06800;
   --pill-bg: #f1f3f5;
-  font-family: "IBM Plex Sans", "IBM Plex Sans KR", -apple-system, "Segoe UI", sans-serif;
+  font-family: "IBM Plex Sans", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, "Segoe UI", sans-serif;
 }
 
 [data-theme="dark"] {
@@ -559,7 +571,7 @@ footer {
   --border: #3a2a22;
   --link: #ffb347;
   --accent: #ff4d2e;
-  --display: "Black Han Sans", "Archivo Black", "IBM Plex Sans KR", sans-serif;
+  --display: "Black Han Sans", "Archivo Black", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
 }
 
 .stage-mode body {

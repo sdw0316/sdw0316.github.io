@@ -157,7 +157,8 @@ def page_shell(title, description):
     head = page[: page.index("    <main")]
     foot = page[page.index("    <footer>"):]
     for a, b in (('href="index.html', 'href="../index.html'), ('href="writing.html"', 'href="../writing.html"'),
-                 ('href="styles.css"', 'href="../styles.css"'), ('src="assets/', 'src="../assets/')):
+                 ('href="styles.css"', 'href="../styles.css"'), ('src="assets/', 'src="../assets/'),
+                 ('href="assets/', 'href="../assets/')):
         head, foot = head.replace(a, b), foot.replace(a, b)
     head = re.sub(r"<title>.*?</title>", "<title>%s</title>" % html.escape(title + " · Dowon Song"), head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(title), head)
