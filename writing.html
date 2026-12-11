@@ -11,8 +11,14 @@
     <title>Writing · Dowon Song</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=optional">
     <link rel="stylesheet" href="styles.css">
+    <script>
+      /* Set the saved theme before the first paint, and hold transitions until the page is up,
+         so a dark-mode visitor never sees a light page fade to dark. */
+      try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+      document.documentElement.classList.add("no-anim");
+    </script>
   </head>
   <body>
     <header class="site-header">

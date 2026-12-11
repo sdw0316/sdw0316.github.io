@@ -34,3 +34,8 @@ primaryNav.addEventListener("click", (event) => {
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Open navigation menu");
 });
+
+// Re-enable transitions once the first frame (with the right theme) is on screen.
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  document.documentElement.classList.remove("no-anim");
+}));

@@ -35,6 +35,12 @@
   box-sizing: border-box;
 }
 
+/* Set in <head>, removed by site.js after the first frame. */
+.no-anim,
+.no-anim * {
+  transition: none !important;
+}
+
 html {
   background: var(--bg);
   transition: background-color 180ms ease;
