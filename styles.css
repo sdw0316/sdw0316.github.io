@@ -557,8 +557,7 @@ footer {
 
 .stage-mode .lab-only,
 .stage-mode main > section:not(.profile):not(#stage),
-.stage-mode .site-header nav a:not(.stage-only),
-.stage-mode .theme-toggle {
+.stage-mode .site-header {
   display: none !important;
 }
 
@@ -580,16 +579,6 @@ footer {
     radial-gradient(ellipse 50% 40% at 85% 10%, rgb(255 40 80 / 16%), transparent 70%),
     var(--bg);
   background-attachment: fixed;
-}
-
-.stage-mode .site-header {
-  background: rgb(11 9 8 / 80%);
-  border-bottom-color: var(--border);
-}
-
-.stage-mode .site-header nav a {
-  font-family: var(--display);
-  letter-spacing: 0.04em;
 }
 
 .stage-mode .portrait-frame {
