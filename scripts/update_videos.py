@@ -1,14 +1,12 @@
-"""Refresh assets/data/videos.json from the YouTube channel's public RSS feed.
+"""Build assets/data/videos.json from the selected covers and YouTube metadata.
 
 The feed only lists the latest 15 uploads, so known videos are kept in
 videos.json and new ones are merged in. Shorts are skipped. The featured video
-is chosen by hand in assets/data/stage-config.json; the cover grid is the
-newest `count` videos whose title matches one of `keywords`, minus the featured
-one and anything in `exclude`.
+and the cover list are chosen in assets/data/stage-config.json. The feed can
+refresh their titles while the selection and display order come from the config.
 
-Uses only the standard library. If the feed cannot be fetched, the existing
-file is left untouched and the script exits successfully, so a deploy never
-fails because of YouTube.
+Uses only the standard library. If the feed cannot be fetched, the selected
+covers can still be built from the config and saved metadata.
 """
 import json
 import sys
@@ -62,9 +60,8 @@ def main():
     try:
         for video in feed_videos(config["channel_id"]):
             known[video["id"]] = video
-    except Exception as error:  # network or feed problem: keep what we have
-        print("feed unavailable, keeping existing list:", error, file=sys.stderr)
-        return
+    except Exception as error:
+        print("feed unavailable, using saved video metadata:", error, file=sys.stderr)
 
     videos = sorted(known.values(), key=lambda v: v["published"], reverse=True)
 
@@ -77,13 +74,10 @@ def main():
             featured = {"id": featured_id, "title": "Featured video"}
     featured = {"id": featured["id"], "title": featured["title"]}
 
-    keywords = [k.lower() for k in config.get("keywords", [])]
-    skip = set(config.get("exclude", [])) | {featured_id}
     covers = [
-        {"id": v["id"], "title": v["title"]}
-        for v in videos
-        if v["id"] not in skip and any(k in v["title"].lower() for k in keywords)
-    ][: config.get("count", 8)]
+        {"id": cover["id"], "title": known.get(cover["id"], cover)["title"]}
+        for cover in config["covers"]
+    ]
 
     result = {"featured": featured, "covers": covers, "videos": videos}
     if result != {k: current.get(k) for k in result}:
