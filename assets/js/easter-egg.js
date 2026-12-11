@@ -113,18 +113,64 @@
 
   var lastInput = 0;
 
+  // Progress keys: a row of keycaps that shows up only once the code is clearly
+  // being typed (↑↑↓↓ and the first ←; up/down alone is just scrolling), presses
+  // one key per correct arrow, then waits for the finishing key or tap.
+  // Hidden again on a wrong input or after 5 seconds.
+  var SHOW_FROM = 5;
+  var ARROWS = { arrowup: "↑", arrowdown: "↓", arrowleft: "←", arrowright: "→" };
+  var touchFirst = window.matchMedia("(pointer: coarse)").matches;
+  var pill = null;
+  var pillTimer = null;
+
+  function renderPill() {
+    if (progress < SHOW_FROM) {
+      hidePill();
+      return;
+    }
+    var fresh = !pill;
+    if (fresh) {
+      pill = document.createElement("div");
+      pill.className = "egg-progress";
+      pill.setAttribute("aria-hidden", "true");
+      pill.innerHTML =
+        SEQ.map(function (key) { return '<span class="egg-key">' + ARROWS[key] + "</span>"; }).join("") +
+        '<span class="egg-key egg-key-go">' + (touchFirst ? "tap" : "any key") + "</span>";
+      document.body.appendChild(pill);
+    }
+    var keys = pill.querySelectorAll(".egg-key");
+    for (var i = 0; i < SEQ.length; i++) {
+      keys[i].classList.toggle("on", i < progress);
+      // Only the key just typed gets the press animation (on first show, all of them).
+      keys[i].classList.toggle("press", i === progress - 1 || (fresh && i < progress));
+    }
+    keys[SEQ.length].classList.toggle("ready", progress === SEQ.length);
+    clearTimeout(pillTimer);
+    pillTimer = setTimeout(function () { progress = 0; hidePill(); }, 5000);
+  }
+
+  function hidePill() {
+    clearTimeout(pillTimer);
+    if (pill) {
+      pill.remove();
+      pill = null;
+    }
+  }
+
   // One arrow of the code; a pause of over 5 seconds starts it over.
   function feedArrow(key) {
     var now = Date.now();
     if (now - lastInput > 5000) progress = 0;
     lastInput = now;
     progress = key === SEQ[progress] ? progress + 1 : key === SEQ[0] ? 1 : 0;
+    renderPill();
   }
 
   // The finishing input (any key, click or tap) fires only after all eight arrows.
   function finish() {
     var ready = progress === SEQ.length && Date.now() - lastInput <= 5000;
     progress = 0;
+    hidePill();
     if (ready) toggle();
   }
 
@@ -190,4 +236,10 @@
 
   var back = document.querySelector(".back-to-lab");
   if (back) back.addEventListener("click", function () { setStage(false); });
+
+  // A note for whoever opens the developer console.
+  if (window.console && console.log) {
+    console.log("%c🎸 Side B: ↑ ↑ ↓ ↓ ← → ← →, then any key (on a phone: swipe, then tap).",
+      "font: 600 13px/1.6 sans-serif; color: #ff6a3d");
+  }
 })();

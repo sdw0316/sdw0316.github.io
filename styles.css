@@ -1278,3 +1278,146 @@ footer {
     margin-left: auto;
   }
 }
+
+/* Easter-egg hint in the main page footer, and the code progress pill */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.egg-hint {
+  color: var(--muted);
+  opacity: 0.75;
+  letter-spacing: 0.02em;
+  cursor: default;
+}
+
+.egg-hint .hint-keys {
+  margin-left: 6px;
+}
+
+/* Plex has ↑↓ but not ←→; a monospace font keeps all eight arrows the same width. */
+.egg-hint .keys {
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+}
+
+.egg-hint .hint-touch {
+  display: none;
+  margin-left: 6px;
+}
+
+@media (pointer: coarse) {
+  .egg-hint .hint-keys {
+    display: none;
+  }
+
+  .egg-hint .hint-touch {
+    display: inline;
+  }
+}
+
+/* Code progress: a row of keycaps */
+.egg-progress {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(6px);
+  animation: egg-rise 220ms ease-out;
+}
+
+.egg-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 34px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 600 1rem/1 ui-monospace, Consolas, "Courier New", monospace;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.egg-key.on {
+  border-color: var(--link);
+  border-bottom-width: 2px;
+  background: var(--link);
+  color: var(--bg);
+  transform: translateY(2px);
+}
+
+.egg-key.press {
+  animation: egg-press 260ms ease-out;
+}
+
+.egg-key-go {
+  margin-left: 6px;
+  min-width: 0;
+  padding: 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.egg-key-go.ready {
+  opacity: 1;
+  border-color: var(--link);
+  color: var(--link);
+  animation: egg-blink 900ms ease-in-out infinite;
+}
+
+@keyframes egg-rise {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes egg-press {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(3px) scale(0.92); }
+  100% { transform: translateY(2px) scale(1); }
+}
+
+@keyframes egg-blink {
+  50% { transform: translateY(1px); background: color-mix(in srgb, var(--link) 18%, var(--bg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-progress,
+  .egg-key.press,
+  .egg-key-go.ready {
+    animation: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .egg-progress {
+    gap: 4px;
+    padding: 8px 8px 10px;
+  }
+
+  .egg-key {
+    min-width: 26px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+
+  .egg-key-go {
+    margin-left: 2px;
+    padding: 0 8px;
+  }
+}
