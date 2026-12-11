@@ -1,5 +1,5 @@
 {
-  "_note": "Wording changes applied when building writing/<number>.html. The Brunch sources in writing/src/ stay untouched, so a re-import keeps these. Each pair is [text in the source, replacement]; the build fails loudly if a 'from' text is not found.",
+  "_note": "Wording changes applied when building posts/<number>/index.html. The Brunch sources in writing/src/ stay untouched, so a re-import keeps these. Each pair is [text in the source, replacement]; the build fails loudly if a 'from' text is not found.",
   "30": [
     ["씹노가다", "생노가다"]
   ],

@@ -31,18 +31,18 @@ jobs:
       - name: Refresh YouTube video list
         run: python3 scripts/update_videos.py
 
-      - name: Refresh Brunch writing list
+      - name: Refresh Brunch blog
         run: python3 scripts/update_writing.py
 
-      - name: Commit refreshed lists if they changed
-        # Non-fatal: if the push is not allowed, the refreshed list still ships in this deploy.
+      - name: Commit refreshed content if it changed
+        # If the push is not allowed, the refreshed content still ships in this deploy.
         continue-on-error: true
         run: |
-          if ! git diff --quiet -- assets/data writing.html; then
+          git add -- assets/data posts writing.html ':(glob)writing/*.html'
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-            git add assets/data writing.html
-            git commit -m "Update YouTube and Brunch lists"
+            git commit -m "Update YouTube and Brunch content"
             git push
           fi
 

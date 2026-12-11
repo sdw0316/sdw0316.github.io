@@ -1,4 +1,4 @@
-"""Build the post list in writing.html from the Brunch RSS feed.
+"""Build the blog at /posts/ from the Brunch RSS feed.
 
 Which posts appear is chosen by hand: list their numbers (the last part of
 https://brunch.co.kr/@@<user>/<number>) in assets/data/writing-config.json.
@@ -6,11 +6,12 @@ Title, subtitle, date, summary and thumbnail are filled in from the feed.
 
 Every post the feed has ever shown is kept in assets/data/writing.json, so a
 chosen post stays listed after it drops out of the feed. The list is written
-into writing.html between the writing:start and writing:end markers.
+into posts/index.html between the writing:start and writing:end markers.
 
 Posts whose full text was imported into writing/src/<number>.html also get
-their own page, writing/<number>.html, built here from that source with the
+their own page at /posts/<number>/, built here from that source with the
 site's header and footer; the list links to that page instead of Brunch.
+The old writing.html and writing/<number>.html URLs redirect to the blog.
 Brunch blocks scripted page fetches, so the source files are imported by hand
 (see docs/implementation-notes.md) and only rebuilt here.
 
@@ -29,9 +30,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "assets" / "data" / "writing-config.json"
 DATA = ROOT / "assets" / "data" / "writing.json"
-PAGE = ROOT / "writing.html"
-POST_DIR = ROOT / "writing"
-SRC_DIR = POST_DIR / "src"
+POST_DIR = ROOT / "posts"
+PAGE = POST_DIR / "index.html"
+LEGACY_DIR = ROOT / "writing"
+SRC_DIR = LEGACY_DIR / "src"
 EDITS = ROOT / "assets" / "data" / "writing-edits.json"
 IMG_PREFIX = "https://img1.kakaocdn.net/thumb/R1280x0/?fname=http://t1.kakaocdn.net/brunch/service/user/"
 START, END = "<!-- writing:start -->", "<!-- writing:end -->"
@@ -152,14 +154,10 @@ def reading_minutes(body):
 
 
 def page_shell(title, description):
-    """Head/header and footer of writing.html, re-pointed for pages one folder down."""
+    """Reuse the blog's head, header, and footer with root-relative links."""
     page = PAGE.read_text(encoding="utf-8")
     head = page[: page.index("    <main")]
     foot = page[page.index("    <footer"):]
-    for a, b in (('href="index.html', 'href="../index.html'), ('href="writing.html"', 'href="../writing.html"'),
-                 ('href="styles.css"', 'href="../styles.css"'), ('src="assets/', 'src="../assets/'),
-                 ('href="assets/', 'href="../assets/')):
-        head, foot = head.replace(a, b), foot.replace(a, b)
     head = re.sub(r"<title>.*?</title>", "<title>%s</title>" % html.escape(title + " · Dowon Song"), head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(title), head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(description), head)
@@ -179,11 +177,11 @@ def build_post(post, meta, body, newer, older):
         body = re.sub(r"^\s*<figure[^\n]*?</figure>\n", lambda m: "" if "<figcaption>" not in m.group(0) else m.group(0), body, count=1)
     nav = []
     for label, other, cls in (("Newer", newer, "newer"), ("Older", older, "older")):
-        nav.append('<a class="%s" href="%d.html"><span>%s</span>%s</a>' % (cls, other["number"], label, e(other["title"]))
+        nav.append('<a class="%s" href="%s"><span>%s</span>%s</a>' % (cls, other["local"], label, e(other["title"]))
                    if other else "<span></span>")
     return (head
             + '    <main class="article-page">\n'
-            + '      <a class="article-kicker" href="../writing.html">Writing</a>\n'
+            + '      <a class="article-kicker" href="/posts/">Blog</a>\n'
             + '      <header class="article-head%s">\n' % (" has-cover" if cover_url else "")
             + ('        <img class="article-cover" src="%s" alt="">\n' % e(cover_url) if cover_url else "")
             + '        <div class="article-title">\n'
@@ -194,7 +192,7 @@ def build_post(post, meta, body, newer, older):
             + "        </div>\n"
             + "      </header>\n"
             + '      <article class="article">\n' + expand(body).rstrip() + "\n      </article>\n"
-            + '      <nav class="article-nav" aria-label="More writing">\n        '
+            + '      <nav class="article-nav" aria-label="More posts">\n        '
             + "\n        ".join(nav)
             + "\n      </nav>\n"
             + "    </main>\n\n"
@@ -228,6 +226,30 @@ def render(posts):
     return '        <ul class="posts" lang="ko">\n' + "".join(rows) + "        </ul>\n"
 
 
+def write_if_changed(path, content):
+    if not path.exists() or path.read_text(encoding="utf-8") != content:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8", newline="\n")
+        print("built", path.relative_to(ROOT))
+
+
+def write_redirect(path, target):
+    write_if_changed(path, f"""<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecting to the blog</title>
+    <link rel="canonical" href="https://sdw0316.github.io{target}">
+    <script>location.replace({json.dumps(target)} + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0; url={target}"></noscript>
+  </head>
+  <body>
+    <p><a href="{target}">Continue to the blog</a></p>
+  </body>
+</html>
+""")
+
+
 def main():
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     saved = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"posts": {}}
@@ -252,17 +274,15 @@ def main():
             sources[number] = (src[0], apply_edits(number, src[1], edits))
     with_page = [p for p in chosen if sources[p["number"]]]
     for p in chosen:
-        p["local"] = "writing/%d.html" % p["number"] if sources[p["number"]] else ""
+        p["local"] = f"/posts/{p['number']}/" if sources[p["number"]] else ""
         p["minutes"] = reading_minutes(sources[p["number"]][1]) if sources[p["number"]] else 0
     for i, p in enumerate(with_page):
         meta, body = sources[p["number"]]
-        out = POST_DIR / ("%d.html" % p["number"])
+        out = POST_DIR / str(p["number"]) / "index.html"
         newer = with_page[i - 1] if i > 0 else None
         older = with_page[i + 1] if i + 1 < len(with_page) else None
-        page_html = build_post(p, meta, body, newer, older)
-        if not out.exists() or out.read_text(encoding="utf-8") != page_html:
-            out.write_text(page_html, encoding="utf-8", newline="\n")
-            print("built", out.relative_to(ROOT))
+        write_if_changed(out, build_post(p, meta, body, newer, older))
+        write_redirect(LEGACY_DIR / f"{p['number']}.html", p["local"])
 
     data = {"posts": {k: {f: v for f, v in p.items() if f not in ("local", "minutes")}
                       for k, p in sorted(known.items(), key=lambda kv: -int(kv[0]))}}
@@ -273,11 +293,8 @@ def main():
     head, rest = page.split(START, 1)
     _, tail = rest.split(END, 1)
     new_page = head + START + "\n" + render(chosen) + "        " + END + tail
-    if new_page != page:
-        PAGE.write_text(new_page, encoding="utf-8", newline="\n")
-        print("writing.html updated:", ", ".join(str(p["number"]) for p in chosen))
-    else:
-        print("writing.html unchanged")
+    write_if_changed(PAGE, new_page)
+    write_redirect(ROOT / "writing.html", "/posts/")
 
 
 if __name__ == "__main__":
