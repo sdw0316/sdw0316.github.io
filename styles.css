@@ -794,3 +794,418 @@ footer {
     font-size: 2.3rem;
   }
 }
+
+/* Writing page */
+.writing-intro {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.posts {
+  list-style: none;
+  margin: 24px 0 0;
+}
+
+.posts .post {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.posts .post:first-child {
+  border-top: 0;
+}
+
+.post-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 24px;
+  align-items: stretch;
+  padding: 20px 0;
+  color: var(--text);
+}
+
+.post-link:hover {
+  text-decoration: none;
+}
+
+.post-link:hover .post-title {
+  color: var(--link);
+}
+
+/* Title, subtitle and summary sit beside the thumbnail (same height);
+   the date is meta, so it goes on its own line underneath. */
+.post-text {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.post-thumb {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.post-meta {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: -14px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.post-title {
+  display: block;
+  margin: 0 0 2px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  transition: color 180ms ease;
+}
+
+.post-title::after {
+  content: none;
+}
+
+.post-sub {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.post-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.92rem;
+}
+
+/* height 0 + min-height 100%: the image adds nothing to the row height,
+   then fills whatever height the text gives the row. */
+.post-thumb {
+  width: 150px;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .post-link {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 14px;
+  }
+
+  .post-thumb {
+    width: 96px;
+  }
+
+  .post-summary {
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* Article pages (writing/<number>.html).
+   Plain and typographic: hierarchy comes from size, weight and space,
+   not from boxes, tints, pills or accent bars. */
+.article-page {
+  --inset: 32px;
+  max-width: 920px;
+}
+
+.article-kicker {
+  display: inline-block;
+  margin: 4px 0 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.article-kicker::before {
+  content: "← ";
+}
+
+.article-head {
+  margin: 0 0 36px;
+}
+
+.article-head h1 {
+  margin: 0 0 8px;
+  font-size: 2.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.article-sub {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.article-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Cover image as the title image: the title sits on the picture, as on Brunch,
+   but inside the page column with square-ish corners and a plain dark wash. */
+.article-head.has-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 420px;
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+}
+
+.article-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-head.has-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+}
+
+.article-head.has-cover .article-title {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--inset) 30px;
+}
+
+.article-head.has-cover .article-sub,
+.article-head.has-cover .article-meta {
+  color: rgb(255 255 255 / 82%);
+}
+
+.article {
+  font-size: 1.02rem;
+  line-height: 1.9;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.article > :first-child {
+  margin-top: 0;
+}
+
+.article p {
+  margin: 0;
+}
+
+.article p.blank {
+  height: 1.1em;
+}
+
+/* Blank lines next to blocks that already have their own spacing are dropped. */
+.article p.blank:has(+ h2, + h3, + blockquote, + hr, + figure, + .book-ref),
+.article :is(h2, h3, blockquote, hr, figure, .book-ref) + p.blank,
+.article p.blank + p.blank {
+  display: none;
+}
+
+.article h2 {
+  display: block;
+  margin: 1.8em 0 0.5em;
+  font-size: 1.4rem;
+}
+
+.article h2::after {
+  content: none;
+}
+
+/* Brunch's "h4" looks like body text; some posts write whole paragraphs in it. */
+.article h4 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+.article h3 {
+  margin: 1.5em 0 0.3em;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.article a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The book under review: the title is the thing to see. */
+.book-ref {
+  margin: 0 0 2em;
+  padding-bottom: 1.2em;
+  border-bottom: 1px solid var(--border);
+}
+
+.book-ref-title {
+  margin: 0;
+  margin-left: -0.5em; /* hang the opening 『 so the title lines up with the text */
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.book-ref-meta {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.book-ref + hr {
+  display: none;
+}
+
+/* Brunch's centered quote works as a section marker in these posts. */
+.article .quote-center {
+  margin: 2em 0 0.6em;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.article .quote-box,
+.article .quote-line {
+  margin: 1.4em 0;
+  padding: 2px 0 2px 20px;
+  border-left: 1px solid var(--muted);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.article hr {
+  margin: 2em auto;
+  border: 0;
+}
+
+.article .hr-short {
+  width: 40px;
+  border-top: 1px solid var(--muted);
+}
+
+.article .hr-long {
+  border-top: 1px solid var(--border);
+}
+
+.article .hr-logo {
+  height: 1em;
+  text-align: center;
+}
+
+.article .hr-logo::before {
+  content: "＊";
+  color: var(--muted);
+}
+
+.article figure {
+  margin: 1.8em auto;
+}
+
+.article figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.article .grid-row {
+  display: flex;
+  gap: 4px;
+}
+
+.article .grid-row > div {
+  flex-grow: 0;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.article figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.article-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 64px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.article-nav a {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.article-nav a.older {
+  grid-column: 2;
+  text-align: right;
+}
+
+.article-nav a span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.article-nav a.newer span::before {
+  content: "← ";
+}
+
+.article-nav a.older span::after {
+  content: " →";
+}
+
+@media (max-width: 640px) {
+  .article-head h1 {
+    font-size: 1.7rem;
+  }
+
+  .article-head.has-cover {
+    min-height: 320px;
+  }
+
+  .article-page {
+    --inset: 20px;
+  }
+
+  .article-head.has-cover .article-title {
+    padding-bottom: 22px;
+  }
+
+  .book-ref-title {
+    font-size: 1.4rem;
+  }
+
+  .article {
+    font-size: 1rem;
+  }
+
+  .article-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .article-nav a.older {
+    grid-column: 1;
+  }
+}

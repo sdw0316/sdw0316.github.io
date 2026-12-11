@@ -1,0 +1,29 @@
+{
+  "_note": "Wording changes applied when building writing/<number>.html. The Brunch sources in writing/src/ stay untouched, so a re-import keeps these. Each pair is [text in the source, replacement]; the build fails loudly if a 'from' text is not found.",
+  "30": [
+    ["씹노가다", "생노가다"]
+  ],
+  "29": [
+    ["니들 다 나쁜 새끼들이야.", "니들 다 나쁜 놈들이야."],
+    ["븅신 같은 말도 있습니다.", "말도 안되는 말도 있습니다."],
+    ["그 븅신 같은 말에", "그 말도 안되는 말에"],
+    ["지랄하고 있네.", "ㅋㅋㅋ 예 ㅋㅋㅋ"]
+  ],
+  "28": [
+    ["이런 <s>개좆소</s>같은 짓", "이런 말도안되는 짓"],
+    ["씹ㅡ뜨ㅡ악", "씹ㅡ뜨ㅡ억"]
+  ],
+  "26": [
+    ["지랄 난 것이겠지요", "미쳐 날뛰는 것이겠지요"],
+    ["이ㅣㅣㅣㅣㅣ미친놈들아ㅏㅏㅏㅏㅏㅏ", "이ㅣㅣㅣㅣㅣㅣㅣ나쁜놈들아ㅏㅏㅏ"]
+  ],
+  "25": [
+    ["너무 쌍년이고", "너무 악인이고"]
+  ],
+  "24": [
+    ["사상 넣지 마 싯팔.", "사상 넣지 마 제발."]
+  ],
+  "2": [
+    ["그냥 하는 거지. <s>씻팔</s>”", "그냥 하는 거지.”"]
+  ]
+}

@@ -6,7 +6,7 @@ on:
       - main
   workflow_dispatch:
   schedule:
-    # Daily at 03:00 KST: pick up new YouTube uploads for the guitarist page.
+    # Daily at 03:00 KST: pick up new YouTube uploads and Brunch posts.
     - cron: "0 18 * * *"
 
 permissions:
@@ -31,15 +31,18 @@ jobs:
       - name: Refresh YouTube video list
         run: python3 scripts/update_videos.py
 
-      - name: Commit video list if it changed
+      - name: Refresh Brunch writing list
+        run: python3 scripts/update_writing.py
+
+      - name: Commit refreshed lists if they changed
         # Non-fatal: if the push is not allowed, the refreshed list still ships in this deploy.
         continue-on-error: true
         run: |
-          if ! git diff --quiet -- assets/data/videos.json; then
+          if ! git diff --quiet -- assets/data writing.html; then
             git config user.name "github-actions[bot]"
             git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-            git add assets/data/videos.json
-            git commit -m "Update YouTube video list"
+            git add assets/data writing.html
+            git commit -m "Update YouTube and Brunch lists"
             git push
           fi
 

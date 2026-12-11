@@ -28,6 +28,7 @@
           <a href="#awards">Awards</a>
           <a href="#talks">Invited Talks</a>
           <a href="#education">Education</a>
+          <a href="writing.html">Writing</a>
           <a class="stage-only" href="#stage">Featured</a>
           <a class="stage-only" href="#covers">Covers</a>
           <a class="stage-only" href="https://www.youtube.com/@DowonMan" target="_blank" rel="noopener">YouTube</a>
@@ -283,42 +284,6 @@
       © 2026 Dowon Song · Last updated December 2026
     </footer>
     <script src="assets/js/easter-egg.js" defer></script>
-    <script>
-      const menuToggle = document.querySelector(".menu-toggle");
-      const primaryNav = document.querySelector("#primary-nav");
-      const themeToggle = document.querySelector(".theme-toggle");
-      const storedTheme = localStorage.getItem("theme");
-
-      function setTheme(theme) {
-        document.documentElement.dataset.theme = theme;
-        themeToggle.title = theme === "dark" ? "Light mode" : "Dark mode";
-        themeToggle.setAttribute(
-          "aria-label",
-          theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
-        );
-        localStorage.setItem("theme", theme);
-      }
-
-      setTheme(storedTheme === "dark" ? "dark" : "light");
-
-      themeToggle.addEventListener("click", () => {
-        setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-      });
-
-      menuToggle.addEventListener("click", () => {
-        const isOpen = document.body.classList.toggle("nav-open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-      });
-
-      primaryNav.addEventListener("click", (event) => {
-        if (event.target.tagName !== "A") {
-          return;
-        }
-        document.body.classList.remove("nav-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-      });
-    </script>
+    <script src="assets/js/site.js"></script>
   </body>
 </html>
