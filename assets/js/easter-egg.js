@@ -10,6 +10,7 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var player = document.querySelector(".stage-video");
   var covers = document.querySelector(".covers");
+  var mobileVideos = window.matchMedia("(max-width: 640px)");
 
   function loadFonts() {
     if (fontsLoaded) return;
@@ -20,15 +21,15 @@
     document.head.appendChild(link);
   }
 
-  function showVideo(id, title, autoplay) {
-    var frame = player.querySelector("iframe") || document.createElement("iframe");
+  function showVideo(container, id, title, autoplay) {
+    var frame = container.querySelector("iframe") || document.createElement("iframe");
     frame.title = title || "Featured video";
     frame.loading = autoplay ? "eager" : "lazy";
     frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
     frame.allowFullscreen = true;
     frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id)
       + "?playsinline=1" + (autoplay ? "&autoplay=1" : "");
-    if (!frame.parentNode) player.appendChild(frame);
+    if (!frame.parentNode) container.appendChild(frame);
     return frame;
   }
 
@@ -36,9 +37,27 @@
     document.querySelectorAll(".stage-only img[data-src], img.stage-only[data-src]").forEach(function (img) {
       if (!img.getAttribute("src")) img.src = img.dataset.src;
     });
-    if (player && !player.querySelector("iframe")) {
-      showVideo(player.dataset.video, player.dataset.title, false);
+    if (player && !mobileVideos.matches && !player.querySelector("iframe")) {
+      showVideo(player, player.dataset.video, player.dataset.title, false);
     }
+  }
+
+  function videoCard(video) {
+    var li = document.createElement("li");
+    var link = document.createElement("a");
+    var id = encodeURIComponent(video.id);
+    link.href = "https://www.youtube.com/watch?v=" + id;
+    link.target = "_blank";
+    link.rel = "noopener";
+    var image = document.createElement("img");
+    image.dataset.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    image.alt = "";
+    var title = document.createElement("span");
+    title.lang = "ko";
+    title.textContent = video.title;
+    link.append(image, title);
+    li.appendChild(link);
+    return li;
   }
 
   // The video list is refreshed daily by scripts/update_videos.py (GitHub Actions).
@@ -50,30 +69,14 @@
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (data) {
         if (!data || !data.featured || !data.covers || !data.covers.length) return;
+        // Keep an inline video playing if the visitor chose a fallback card before the feed loaded.
+        if (covers.querySelector(".is-playing")) return;
         videosLoaded = true;
-        if (player) {
-          player.dataset.video = data.featured.id;
-          player.dataset.title = data.featured.title;
-        }
-        if (!covers) return;
-        covers.textContent = "";
-        data.covers.forEach(function (video) {
-          var li = document.createElement("li");
-          var a = document.createElement("a");
-          a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id);
-          a.target = "_blank";
-          a.rel = "noopener";
-          var img = document.createElement("img");
-          img.dataset.src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/hqdefault.jpg";
-          img.alt = "";
-          var span = document.createElement("span");
-          span.lang = "ko";
-          span.textContent = video.title;
-          a.appendChild(img);
-          a.appendChild(span);
-          li.appendChild(a);
-          covers.appendChild(li);
-        });
+        player.dataset.video = data.featured.id;
+        player.dataset.title = data.featured.title;
+        var featuredCard = videoCard(data.featured);
+        featuredCard.className = "mobile-featured";
+        covers.replaceChildren(featuredCard, ...data.covers.map(videoCard));
       })
       .catch(function () {});
   }
@@ -87,14 +90,36 @@
       if (!id || !/^[\w-]{11}$/.test(id)) return;
 
       event.preventDefault();
-      player.scrollIntoView();
-      var frame = showVideo(id, link.textContent.trim(), true);
+      var container = player;
+      if (mobileVideos.matches) {
+        var card = link.closest("li");
+        if (card.classList.contains("is-playing")) return;
+        unloadVideo();
+        card.classList.add("is-playing");
+        container = document.createElement("div");
+        container.className = "stage-video";
+        card.insertBefore(container, link);
+      } else {
+        player.scrollIntoView();
+      }
+      var frame = showVideo(container, id, link.textContent.trim(), true);
       if (event.detail === 0) frame.focus({ preventScroll: true });
+    });
+
+    mobileVideos.addEventListener("change", function () {
+      if (!root.classList.contains("stage-mode")) return;
+      unloadVideo();
+      loadMedia();
     });
   }
 
   function unloadVideo() {
-    var frame = document.querySelector(".stage-video iframe");
+    var currentCard = covers && covers.querySelector(".is-playing");
+    if (currentCard) {
+      currentCard.querySelector(".stage-video").remove();
+      currentCard.classList.remove("is-playing");
+    }
+    var frame = player && player.querySelector("iframe");
     if (frame) frame.remove();
   }
 
@@ -122,7 +147,7 @@
     }
     root.classList.toggle("stage-mode", on);
     window.scrollTo(0, 0);
-    toast(on ? "🎸 Side B unlocked" : "Back to research mode");
+    if (!on) toast("Back to research mode");
   }
 
   // Pages without the stage (Writing) send the code on to the main page's Side B.

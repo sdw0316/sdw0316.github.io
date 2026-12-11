@@ -10,7 +10,7 @@
     <meta name="twitter:card" content="summary">
     <title>Dowon Song</title>
     <link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=side-b-nav">
+    <link rel="stylesheet" href="styles.css?v=inline-covers">
     <script>
       /* Set the saved theme before the first paint, and hold transitions until the page is up,
          so a dark-mode visitor never sees a light page fade to dark. */
@@ -69,7 +69,6 @@
           </p>
         </div>
         <div class="stage-only stage-intro">
-          <p class="stage-kicker">Side B · Guitarist</p>
           <h1><span lang="ko">박사송도원</span> <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>
           <p class="bio" lang="ko">딴따라가 되고 싶은 컴공박사. 낮에는 프로그램을 고치고, 밤에는 기타를 칩니다.</p>
           <p class="links">
@@ -80,10 +79,16 @@
       </section>
 
       <section id="stage" class="stage-only">
-        <h2>Player</h2>
-        <div class="stage-video" data-video="uf4PLFvs3VQ" data-title="2025년 송도원 솔로메들리"></div>
-        <h2 id="covers">Covers</h2>
-        <ul class="covers">
+        <h2 class="stage-desktop">Player</h2>
+        <div class="stage-video stage-desktop" data-video="uf4PLFvs3VQ" data-title="2025년 송도원 솔로메들리"></div>
+        <h2 class="stage-desktop" id="covers">Covers</h2>
+        <ul class="covers" aria-label="Guitar videos">
+          <li class="mobile-featured">
+            <a href="https://www.youtube.com/watch?v=uf4PLFvs3VQ" target="_blank" rel="noopener">
+              <img data-src="https://i.ytimg.com/vi/uf4PLFvs3VQ/hqdefault.jpg" alt="">
+              <span lang="ko">2025년 송도원 솔로메들리</span>
+            </a>
+          </li>
           <li>
             <a href="https://www.youtube.com/watch?v=lXxKjd-ujcc" target="_blank" rel="noopener">
               <img data-src="https://i.ytimg.com/vi/lXxKjd-ujcc/hqdefault.jpg" alt="">
@@ -284,11 +289,10 @@
     <footer class="site-footer">
       <span>© 2026 Dowon Song · Last updated December 2026</span>
       <span class="egg-hint" title="Try it">
-        <span class="lab-only">Side B</span><span class="stage-only">Side A</span>
         <span class="hint-keys"><span class="keys">↑↑↓↓←→←→</span></span><span class="hint-touch">swipe <span class="keys">↑↑↓↓←→←→</span>, then tap</span>
       </span>
     </footer>
-    <script src="assets/js/easter-egg.js" defer></script>
+    <script src="assets/js/easter-egg.js?v=inline-covers" defer></script>
     <script src="assets/js/site.js"></script>
   </body>
 </html>

@@ -598,14 +598,6 @@ footer {
   padding: 20px 0 10px;
 }
 
-.stage-kicker {
-  margin: 0 0 4px;
-  color: var(--accent);
-  font-family: var(--display);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
 .stage-mode h1,
 .stage-mode h2 {
   font-family: var(--display);
@@ -707,6 +699,10 @@ footer {
   margin: 0;
 }
 
+.covers .mobile-featured {
+  display: none;
+}
+
 .covers a {
   display: block;
   color: var(--text);
@@ -799,6 +795,28 @@ footer {
 
   .stage-mode h1 {
     font-size: 2.3rem;
+  }
+
+  .stage-desktop {
+    display: none;
+  }
+
+  .covers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .covers .mobile-featured {
+    display: list-item;
+  }
+
+  .covers .is-playing img {
+    display: none;
+  }
+
+  .covers .stage-video {
+    margin-bottom: 8px;
+    border-radius: 8px;
+    box-shadow: none;
   }
 }
 
@@ -1282,10 +1300,6 @@ footer {
   cursor: default;
 }
 
-.egg-hint .hint-keys {
-  margin-left: 6px;
-}
-
 /* Plex has ↑↓ but not ←→; a monospace font keeps all eight arrows the same width. */
 .egg-hint .keys {
   font-family: ui-monospace, Consolas, "Courier New", monospace;
@@ -1293,7 +1307,6 @@ footer {
 
 .egg-hint .hint-touch {
   display: none;
-  margin-left: 6px;
 }
 
 @media (pointer: coarse) {
