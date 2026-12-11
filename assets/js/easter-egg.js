@@ -1,0 +1,193 @@
+// Easter egg: ↑ ↑ ↓ ↓ ← → ← →, then one more input to fire it:
+// any other key or a click on a computer; on a phone, swipe the arrows and tap once.
+// It switches the whole site into "stage mode": the guitarist side of Dowon Song.
+// The same code (or the "Back to research" button) switches back.
+(function () {
+  var root = document.documentElement;
+  var SEQ = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright"];
+  var progress = 0;
+  var fontsLoaded = false;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function loadFonts() {
+    if (fontsLoaded) return;
+    fontsLoaded = true;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Archivo+Black&display=swap";
+    document.head.appendChild(link);
+  }
+
+  function loadMedia() {
+    document.querySelectorAll(".stage-only img[data-src], img.stage-only[data-src]").forEach(function (img) {
+      if (!img.getAttribute("src")) img.src = img.dataset.src;
+    });
+    var box = document.querySelector(".stage-video");
+    if (box && !box.querySelector("iframe")) {
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.video;
+      frame.title = box.dataset.title || "Featured video";
+      frame.loading = "lazy";
+      frame.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture";
+      frame.allowFullscreen = true;
+      box.appendChild(frame);
+    }
+  }
+
+  // The video list is refreshed daily by scripts/update_videos.py (GitHub Actions).
+  // If it cannot be loaded, the cards already in index.html stay as they are.
+  var videosLoaded = false;
+  function loadVideos() {
+    if (videosLoaded) return Promise.resolve();
+    return fetch("assets/data/videos.json", { cache: "no-cache" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || !data.featured || !data.covers || !data.covers.length) return;
+        videosLoaded = true;
+        var box = document.querySelector(".stage-video");
+        if (box && box.dataset.video !== data.featured.id) {
+          box.dataset.video = data.featured.id;
+          box.dataset.title = data.featured.title;
+          var old = box.querySelector("iframe");
+          if (old) old.remove();
+        }
+        var list = document.querySelector(".covers");
+        if (!list) return;
+        list.textContent = "";
+        data.covers.forEach(function (video) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id);
+          a.target = "_blank";
+          a.rel = "noopener";
+          var img = document.createElement("img");
+          img.dataset.src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/hqdefault.jpg";
+          img.alt = "";
+          var span = document.createElement("span");
+          span.lang = "ko";
+          span.textContent = video.title;
+          a.appendChild(img);
+          a.appendChild(span);
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+      })
+      .catch(function () {});
+  }
+
+  function unloadVideo() {
+    var frame = document.querySelector(".stage-video iframe");
+    if (frame) frame.remove();
+  }
+
+  function toast(text) {
+    var el = document.createElement("div");
+    el.className = "stage-toast";
+    el.textContent = text;
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2600);
+  }
+
+  function setStage(on) {
+    if (on === root.classList.contains("stage-mode")) return;
+    if (on) {
+      loadFonts();
+      loadVideos().then(function () {
+        if (root.classList.contains("stage-mode")) loadMedia();
+      });
+    } else {
+      unloadVideo();
+    }
+    if (!reduceMotion) {
+      root.classList.add("stage-flash");
+      setTimeout(function () { root.classList.remove("stage-flash"); }, 450);
+    }
+    root.classList.toggle("stage-mode", on);
+    window.scrollTo(0, 0);
+    toast(on ? "🎸 Side B unlocked" : "Back to research mode");
+  }
+
+  function toggle() {
+    setStage(!root.classList.contains("stage-mode"));
+  }
+
+  var lastInput = 0;
+
+  // One arrow of the code; a pause of over 5 seconds starts it over.
+  function feedArrow(key) {
+    var now = Date.now();
+    if (now - lastInput > 5000) progress = 0;
+    lastInput = now;
+    progress = key === SEQ[progress] ? progress + 1 : key === SEQ[0] ? 1 : 0;
+  }
+
+  // The finishing input (any key, click or tap) fires only after all eight arrows.
+  function finish() {
+    var ready = progress === SEQ.length && Date.now() - lastInput <= 5000;
+    progress = 0;
+    if (ready) toggle();
+  }
+
+  document.addEventListener("keydown", function (event) {
+    var key = (event.key || "").toLowerCase();
+    if (key.indexOf("arrow") === 0) {
+      feedArrow(key);
+    } else if (!/^(shift|control|alt|meta|capslock|fn)$/.test(key)) {
+      finish();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (progress !== SEQ.length) return;
+    if (event.target.closest("a, button, iframe, input")) return;
+    finish();
+  });
+
+  // Touch: a swipe is an arrow, in the direction the finger moves.
+  // The finishing tap arrives as an ordinary click.
+  // Once a vertical swipe starts scrolling the page, the browser may stop
+  // reporting the finger (touchcancel, or no final position), so the distance
+  // the page scrolled stands in for the finger's movement.
+  var touch = null;
+  document.addEventListener("touchstart", function (event) {
+    if (event.touches.length !== 1) { touch = null; return; }
+    var t = event.touches[0];
+    touch = { x: t.clientX, y: t.clientY, lastX: t.clientX, lastY: t.clientY, sx: window.scrollX, sy: window.scrollY };
+  }, { passive: true });
+
+  document.addEventListener("touchmove", function (event) {
+    if (!touch || !event.touches.length) return;
+    touch.lastX = event.touches[0].clientX;
+    touch.lastY = event.touches[0].clientY;
+  }, { passive: true });
+
+  function endTouch(event) {
+    if (!touch) return;
+    var start = touch;
+    touch = null;
+    var t = event.changedTouches && event.changedTouches[0];
+    var x = t ? t.clientX : start.lastX;
+    var y = t ? t.clientY : start.lastY;
+    var dx = x - start.x;
+    var dy = y - start.y;
+    var scrolledX = start.sx - window.scrollX;
+    var scrolledY = start.sy - window.scrollY;
+    if (Math.abs(scrolledX) > Math.abs(dx)) dx = scrolledX;
+    if (Math.abs(scrolledY) > Math.abs(dy)) dy = scrolledY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+    feedArrow(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "arrowright" : "arrowleft") : (dy > 0 ? "arrowdown" : "arrowup"));
+  }
+
+  document.addEventListener("touchend", endTouch, { passive: true });
+  document.addEventListener("touchcancel", endTouch, { passive: true });
+
+  var stagePhoto = document.querySelector("img.portrait.stage-only");
+  if (stagePhoto) {
+    stagePhoto.addEventListener("error", function () {
+      stagePhoto.src = "assets/profile.jpg";
+    });
+  }
+
+  var back = document.querySelector(".back-to-lab");
+  if (back) back.addEventListener("click", function () { setStage(false); });
+})();

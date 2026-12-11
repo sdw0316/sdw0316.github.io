@@ -9,6 +9,9 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <title>Dowon Song</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -21,133 +24,265 @@
         </button>
         <nav id="primary-nav" aria-label="Primary navigation">
           <a href="#about">About</a>
-          <a href="#research">Research</a>
           <a href="#publications">Publications</a>
-          <a href="#invited-talks">Invited Talks</a>
+          <a href="#awards">Awards</a>
+          <a href="#talks">Invited Talks</a>
           <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
+          <a class="stage-only" href="#stage">Featured</a>
+          <a class="stage-only" href="#covers">Covers</a>
+          <a class="stage-only" href="https://www.youtube.com/@DowonMan" target="_blank" rel="noopener">YouTube</a>
         </nav>
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-          <span class="theme-label">Theme</span>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
         </button>
       </div>
     </header>
 
     <main>
       <section id="about" class="profile">
-        <img src="assets/profile.jpg" alt="Dowon Song" class="portrait">
-        <div>
+        <div class="portrait-frame">
+          <img src="assets/profile.jpg" alt="Dowon Song" class="portrait lab-only">
+          <img data-src="https://yt3.googleusercontent.com/qQ0YdiajE6_aMjdSnrAONRtxk6p_bnwfuOGd_du1B_a6Q3JdAOAiwHYq1epnjj-xY246AyFw7w=s400-c-k-c0x00ffffff-no-rj" alt="Dowon Song playing guitar" class="portrait stage-only">
+        </div>
+        <div class="lab-only">
           <h1>Dowon Song <span lang="ko">(송도원)</span></h1>
           <p class="affiliation">
-            Postdoctoral Researcher<br>
-            <a href="https://prl.korea.ac.kr/" target="_blank" rel="noopener">Software Analysis Laboratory</a>,<br>
-            <a href="https://cs.korea.ac.kr" target="_blank" rel="noopener">Department of Computer Science and Engineering</a>,<br>
+            Postdoctoral Researcher ·
+            <a href="https://prl.korea.ac.kr/" target="_blank" rel="noopener">Software Analysis Laboratory</a> ·
             <a href="https://korea.ac.kr" target="_blank" rel="noopener">Korea University</a>
           </p>
-
+          <p class="bio">
+            I work on automated software debugging by leveraging program analysis and program synthesis,
+            with a focus on making automated program repair and AI-assisted software development reliable and practical.
+          </p>
+          <p class="interests">
+            <span class="label">Research interests</span>
+            Program Analysis · Automated Program Repair · Software Debugging · Program Synthesis · AI4SE
+          </p>
           <p class="links">
-            <a href="assets/CV/cv_dowon_song.pdf" target="_blank" rel="noopener">[CV]</a>
-            <a href="https://scholar.google.com/citations?user=xHoZS28AAAAJ&hl=ko" target="_blank" rel="noopener">[Google Scholar]</a>
+            <a href="mailto:dowon_song@korea.ac.kr">dowon_song@korea.ac.kr</a>
+            <a href="https://scholar.google.com/citations?user=xHoZS28AAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a>
+            <a href="assets/CV/cv_dowon_song.pdf" target="_blank" rel="noopener">CV</a>
+          </p>
+        </div>
+        <div class="stage-only stage-intro">
+          <p class="stage-kicker">Side B · Guitarist</p>
+          <h1><span lang="ko">박사송도원</span> <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>
+          <p class="bio" lang="ko">딴따라가 되고 싶은 컴공박사. 낮에는 프로그램을 고치고, 밤에는 기타를 칩니다.</p>
+          <p class="links">
+            <a href="https://www.youtube.com/@DowonMan" target="_blank" rel="noopener">▶ YouTube @DowonMan</a>
+            <button class="back-to-lab" type="button">← Back to research</button>
           </p>
         </div>
       </section>
 
-      <section>
-        <h2>About Me</h2>
-        <p>
-          I am a postdoctoral researcher at Korea University. My research focuses on automated software debugging by leveraging program analysis and program synthesis.
-        </p>
-      </section>
-
-      <section id="research">
-        <h2>Research Interests</h2>
-        <p>
-          My research interests lie in program analysis and automated software engineering, with a focus on improving the reliability and practicality of automated program repair, debugging, and AI-assisted software development.
-        </p>
-        <ul>
-          <li>Program analysis and automated reasoning for software engineering</li>
-          <li>Automated program repair and software debugging</li>
-          <li>Reliable and trustworthy AI-assisted software engineering</li>
-        </ul>
-      </section>
-
-      <section id="education">
-        <h2>Education</h2>
-        <ul>
+      <section id="stage" class="stage-only">
+        <h2>Featured</h2>
+        <div class="stage-video" data-video="uf4PLFvs3VQ" data-title="2025년 송도원 솔로메들리"></div>
+        <h2 id="covers">Covers</h2>
+        <ul class="covers">
           <li>
-            Integrated M.S./Ph.D. in Computer Science, Korea University (2018.03 - 2026.02).
-            Advisor: Prof. <a href="https://prl.korea.ac.kr" target="_blank" rel="noopener">Hakjoo Oh</a>
+            <a href="https://www.youtube.com/watch?v=lXxKjd-ujcc" target="_blank" rel="noopener">
+              <img data-src="https://i.ytimg.com/vi/lXxKjd-ujcc/hqdefault.jpg" alt="">
+              <span lang="ko">[너의 이름은] 꿈의 등불 / 전전전세 / Sparkle — Guitar Medley</span>
+            </a>
           </li>
-          <li>B.S. in Computer Science, Korea University (2014.03 - 2018.02)</li>
+          <li>
+            <a href="https://www.youtube.com/watch?v=Wu7eiUap6d0" target="_blank" rel="noopener">
+              <img data-src="https://i.ytimg.com/vi/Wu7eiUap6d0/hqdefault.jpg" alt="">
+              <span lang="ko">[봇치 더 록!] 결속밴드 — 구르는 바위, 네게 아침이 내린다</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/watch?v=91l_17TYLIw" target="_blank" rel="noopener">
+              <img data-src="https://i.ytimg.com/vi/91l_17TYLIw/hqdefault.jpg" alt="">
+              <span lang="ko">[FF14 OST] The Mirror</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/watch?v=kFfo_DO8Vq0" target="_blank" rel="noopener">
+              <img data-src="https://i.ytimg.com/vi/kFfo_DO8Vq0/hqdefault.jpg" alt="">
+              <span lang="ko">[우마무스메 OST] Our Grand Live Senior year</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/watch?v=UMad7jtnv68" target="_blank" rel="noopener">
+              <img data-src="https://i.ytimg.com/vi/UMad7jtnv68/hqdefault.jpg" alt="">
+              <span lang="ko">음율 (UmYull) — 희비교차</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/watch?v=TMoJNYTHZtE" target="_blank" rel="noopener">
+              <img data-src="https://i.ytimg.com/vi/TMoJNYTHZtE/hqdefault.jpg" alt="">
+              <span lang="ko">[로맨싱사가3] 사마귀족 배틀 테마2</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/watch?v=Z7saY7kUZes" target="_blank" rel="noopener">
+              <img data-src="https://i.ytimg.com/vi/Z7saY7kUZes/hqdefault.jpg" alt="">
+              <span lang="ko">CreepHyp — 잘자 울음소리, 안녕 가희</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/watch?v=MPxyAymx2TY" target="_blank" rel="noopener">
+              <img data-src="https://i.ytimg.com/vi/MPxyAymx2TY/hqdefault.jpg" alt="">
+              <span lang="ko">BUMP OF CHICKEN — 천체관측</span>
+            </a>
+          </li>
         </ul>
+        <p class="stage-more"><a href="https://www.youtube.com/@DowonMan/videos" target="_blank" rel="noopener">More on YouTube →</a></p>
       </section>
 
       <section id="publications">
         <h2>Publications</h2>
         <p>
           I have published research papers at top-tier conferences in programming languages and software engineering.
+          <span class="legend"><span aria-hidden="true">⭐</span> indicates top-tier conferences.</span>
         </p>
         <ul class="publications">
-          <li>
-            <div class="paper-title">Enhancing APR with PRISM: A Semantic-Based Approach to Overfitting Patch Detection.</div>
-            <div><u>Dowon Song</u> and Hakjoo Oh.</div>
-            <div>OOPSLA 2025: ACM Conference on Object-Oriented Programming, Systems, Languages, and Applications.</div>
-            <div class="paper-links">[<a href="assets/papers/oopsla25.pdf" target="_blank" rel="noopener">pdf</a>] [<a href="https://github.com/PRISM-artifact/PRISM" target="_blank" rel="noopener">artifact</a>]</div>
+          <li class="pub">
+            <div class="pub-venue">
+              <span class="venue-badge venue-pl">OOPSLA '25</span>
+              <span class="top-tier-star" title="Top-tier in Programming Languages" aria-label="Top-tier in Programming Languages">⭐</span>
+            </div>
+            <div class="pub-body">
+              <div class="paper-title">Enhancing APR with PRISM: A Semantic-Based Approach to Overfitting Patch Detection</div>
+              <div class="paper-authors"><strong class="me">Dowon Song</strong> and Hakjoo Oh</div>
+              <div class="paper-venue"><b>OOPSLA 2025</b>: ACM Conference on Object-Oriented Programming, Systems, Languages, and Applications</div>
+              <div class="paper-links">
+                <a class="pill" href="assets/papers/oopsla25.pdf" target="_blank" rel="noopener">PDF</a>
+                <a class="pill" href="https://doi.org/10.1145/3763170" target="_blank" rel="noopener">DOI</a>
+                <a class="pill" href="https://github.com/PRISM-artifact/PRISM" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
           </li>
-          <li>
-            <div class="paper-title">Context-Aware and Data-Driven Feedback Generation for Programming Assignments.</div>
-            <div><u>Dowon Song</u>, Woosuk Lee, and Hakjoo Oh.</div>
-            <div>ESEC/FSE 2021: ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering.</div>
-            <div class="paper-links">[<a href="assets/papers/fse21.pdf" target="_blank" rel="noopener">pdf</a>] [<a href="https://github.com/kupl/LearnML" target="_blank" rel="noopener">artifact</a>]</div>
+          <li class="pub">
+            <div class="pub-venue">
+              <span class="venue-badge venue-se">FSE '21</span>
+              <span class="top-tier-star" title="Top-tier in Software Engineering" aria-label="Top-tier in Software Engineering">⭐</span>
+            </div>
+            <div class="pub-body">
+              <div class="paper-title">Context-Aware and Data-Driven Feedback Generation for Programming Assignments</div>
+              <div class="paper-authors"><strong class="me">Dowon Song</strong>, Woosuk Lee, and Hakjoo Oh</div>
+              <div class="paper-venue"><b>ESEC/FSE 2021</b>: ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering</div>
+              <div class="paper-links">
+                <a class="pill" href="assets/papers/fse21.pdf" target="_blank" rel="noopener">PDF</a>
+                <a class="pill" href="https://doi.org/10.1145/3468264.3468598" target="_blank" rel="noopener">DOI</a>
+                <a class="pill" href="https://github.com/kupl/LearnML" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
           </li>
-          <li>
-            <div class="paper-title">Automatic and Scalable Detection of Logical Errors in Functional Programming Assignments.</div>
-            <div><u>Dowon Song</u>, Myungho Lee, and Hakjoo Oh.</div>
-            <div>OOPSLA 2019: ACM Conference on Object-Oriented Programming, Systems, Languages, and Applications.</div>
-            <div class="paper-links">[<a href="assets/papers/oopsla19.pdf" target="_blank" rel="noopener">pdf</a>] [<a href="https://github.com/kupl/TestML" target="_blank" rel="noopener">artifact</a>]</div>
+          <li class="pub">
+            <div class="pub-venue">
+              <span class="venue-badge venue-pl">OOPSLA '19</span>
+              <span class="top-tier-star" title="Top-tier in Programming Languages" aria-label="Top-tier in Programming Languages">⭐</span>
+            </div>
+            <div class="pub-body">
+              <div class="paper-title">Automatic and Scalable Detection of Logical Errors in Functional Programming Assignments</div>
+              <div class="paper-authors"><strong class="me">Dowon Song</strong>, Myungho Lee, and Hakjoo Oh</div>
+              <div class="paper-venue"><b>OOPSLA 2019</b>: ACM Conference on Object-Oriented Programming, Systems, Languages, and Applications</div>
+              <div class="paper-links">
+                <a class="pill" href="assets/papers/oopsla19.pdf" target="_blank" rel="noopener">PDF</a>
+                <a class="pill" href="https://doi.org/10.1145/3360614" target="_blank" rel="noopener">DOI</a>
+                <a class="pill" href="https://github.com/kupl/TestML" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
           </li>
-          <li>
-            <div class="paper-title">Automatic Diagnosis and Correction of Logical Errors for Functional Programming Assignments.</div>
-            <div>Junho Lee, <u>Dowon Song</u>, Sunbeom So, and Hakjoo Oh.</div>
-            <div>OOPSLA 2018: ACM Conference on Object-Oriented Programming, Systems, Languages, and Applications.</div>
-            <div class="paper-links">[<a href="assets/papers/oopsla18.pdf" target="_blank" rel="noopener">pdf</a>] [<a href="https://github.com/kupl/FixML" target="_blank" rel="noopener">artifact</a>]</div>
+          <li class="pub">
+            <div class="pub-venue">
+              <span class="venue-badge venue-pl">OOPSLA '18</span>
+              <span class="top-tier-star" title="Top-tier in Programming Languages" aria-label="Top-tier in Programming Languages">⭐</span>
+            </div>
+            <div class="pub-body">
+              <div class="paper-title">Automatic Diagnosis and Correction of Logical Errors for Functional Programming Assignments</div>
+              <div class="paper-authors">Junho Lee, <strong class="me">Dowon Song</strong>, Sunbeom So, and Hakjoo Oh</div>
+              <div class="paper-venue"><b>OOPSLA 2018</b>: ACM Conference on Object-Oriented Programming, Systems, Languages, and Applications</div>
+              <div class="paper-links">
+                <a class="pill" href="assets/papers/oopsla18.pdf" target="_blank" rel="noopener">PDF</a>
+                <a class="pill" href="https://doi.org/10.1145/3276528" target="_blank" rel="noopener">DOI</a>
+                <a class="pill" href="https://github.com/kupl/FixML" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
           </li>
         </ul>
       </section>
 
-      <section id="invited-talks">
+      <section id="awards">
+        <h2>Honors &amp; Awards</h2>
+        <ul class="awards">
+          <li>
+            <span class="award-icon" aria-hidden="true">🏆</span>
+            <div><strong>Outstanding Paper Award</strong>, Graduate School, Korea University</div>
+            <time datetime="2021-08">Aug 2021</time>
+          </li>
+          <li>
+            <span class="award-icon" aria-hidden="true">🏆</span>
+            <div><strong>Second Prize</strong>, Undergraduate Research Competition, Department of Computer Science, Korea University</div>
+            <time datetime="2017-05">May 2017</time>
+          </li>
+        </ul>
+      </section>
+
+      <section id="talks">
         <h2>Invited Talks</h2>
-        <ul>
+        <ul class="talks">
           <li>
-            <div class="paper-title">Reliable and Practical Automated Program Repair via Program Analysis.</div>
-            <div>CNU CSE Colloquium, Department of Computer Science and Engineering, Chungnam National University. <time datetime="2026-11-23">Nov 23, 2026</time>.</div>
+            <div>
+              <div class="talk-title">Reliable and Practical Automated Program Repair via Program Analysis</div>
+              <div class="talk-venue">CNU CSE Colloquium, Chungnam National University<span class="sep"> · </span>Daejeon</div>
+            </div>
+            <time datetime="2026-11-23">2026.11.23</time>
           </li>
           <li>
-            <div class="paper-title">Automatic and Scalable Detection of Logical Errors in Functional Programming Assignments.</div>
-            <div>KCC 2020, Top Conference Session. Online. <time datetime="2020-07">Jul 2020</time>.</div>
+            <div>
+              <div class="talk-title">Automatic and Scalable Detection of Logical Errors in Functional Programming Assignments</div>
+              <div class="talk-venue">KCC 2020, Top Conference Session<span class="sep"> · </span>Online</div>
+            </div>
+            <time datetime="2020-07">2020.07</time>
           </li>
           <li>
-            <div class="paper-title">Automatic Diagnosis and Correction of Logical Errors for Functional Programming Assignments.</div>
-            <div>KCSE 2019. PyeongChang, South Korea. <time datetime="2019-01">Jan 2019</time>.</div>
+            <div>
+              <div class="talk-title">Automatic Diagnosis and Correction of Logical Errors for Functional Programming Assignments</div>
+              <div class="talk-venue">KCSE 2019<span class="sep"> · </span>PyeongChang</div>
+            </div>
+            <time datetime="2019-01">2019.01</time>
           </li>
           <li>
-            <div class="paper-title">Automatic Diagnosis and Correction of Logical Errors for Functional Programming Assignments.</div>
-            <div>PLATEAU 2018, Invited Preview Talk. Boston, USA. <time datetime="2018-11">Nov 2018</time>.</div>
+            <div>
+              <div class="talk-title">Automatic Diagnosis and Correction of Logical Errors for Functional Programming Assignments</div>
+              <div class="talk-venue">PLATEAU 2018, Preview Talk<span class="sep"> · </span>Boston</div>
+            </div>
+            <time datetime="2018-11">2018.11</time>
           </li>
         </ul>
       </section>
 
-      <section id="contact">
-        <h2>Contact Information</h2>
-        <p>
-          <a href="mailto:dowon_song@korea.ac.kr">dowon_song@korea.ac.kr</a>
-        </p>
+      <section id="education">
+        <h2>Education</h2>
+        <ul class="timeline">
+          <li>
+            <div>
+              <strong>Integrated M.S./Ph.D. in Computer Science</strong>
+              <div class="sub">Korea University · Advisor: Prof. <a href="https://prl.korea.ac.kr" target="_blank" rel="noopener">Hakjoo Oh</a></div>
+            </div>
+            <time>2018.03 – 2026.02</time>
+          </li>
+          <li>
+            <div>
+              <strong>B.S. in Computer Science</strong>
+              <div class="sub">Korea University</div>
+            </div>
+            <time>2014.03 – 2018.02</time>
+          </li>
+        </ul>
       </section>
     </main>
 
     <footer>
-      © 2026 Dowon Song. Hosted by GitHub Pages.
+      © 2026 Dowon Song · Last updated December 2026
     </footer>
+    <script src="assets/js/easter-egg.js" defer></script>
     <script>
       const menuToggle = document.querySelector(".menu-toggle");
       const primaryNav = document.querySelector("#primary-nav");
@@ -156,7 +291,7 @@
 
       function setTheme(theme) {
         document.documentElement.dataset.theme = theme;
-        themeToggle.querySelector(".theme-label").textContent = theme === "dark" ? "Light" : "Dark";
+        themeToggle.title = theme === "dark" ? "Light mode" : "Dark mode";
         themeToggle.setAttribute(
           "aria-label",
           theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
