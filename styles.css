@@ -876,11 +876,6 @@ footer {
   width: fit-content;
 }
 
-.writing-intro {
-  max-width: 62ch;
-  color: var(--muted);
-}
-
 .posts {
   list-style: none;
   margin: 24px 0 0;
