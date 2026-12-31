@@ -114,8 +114,7 @@ a:hover {
   padding-block: 4px;
 }
 
-.personal-tabs,
-.personal-actions {
+.personal-tabs {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -129,7 +128,7 @@ a:hover {
 
 .personal-tabs a[aria-current] {
   border-bottom-color: var(--link);
-  color: var(--text);
+  color: var(--link);
   font-weight: 600;
 }
 
@@ -605,7 +604,9 @@ footer {
   display: none !important;
 }
 
-.stage-mode {
+/* Shared palette for the personal pages. */
+.stage-mode,
+.blog-mode {
   color-scheme: dark;
   --bg: #0b0908;
   --panel: #120e0c;
@@ -614,10 +615,12 @@ footer {
   --border: #3a2a22;
   --link: #ffb347;
   --accent: #ff4d2e;
+  --title-gradient: linear-gradient(90deg, #ffd27a, #ff6a3d 60%, #ff2e63);
   --display: "Black Han Sans", "Archivo Black", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
 }
 
-.stage-mode body {
+.stage-mode body,
+.blog-mode body {
   background:
     radial-gradient(ellipse 60% 45% at 20% 0%, rgb(255 120 40 / 22%), transparent 70%),
     radial-gradient(ellipse 50% 40% at 85% 10%, rgb(255 40 80 / 16%), transparent 70%),
@@ -654,7 +657,11 @@ footer {
   gap: 14px;
   font-size: 3rem;
   line-height: 1;
-  background: linear-gradient(90deg, #ffd27a, #ff6a3d 60%, #ff2e63);
+}
+
+.stage-mode h1,
+.blog-mode .writing-page h1 {
+  background: var(--title-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -865,6 +872,10 @@ footer {
 }
 
 /* Writing page */
+.writing-page h1 {
+  width: fit-content;
+}
+
 .writing-intro {
   max-width: 62ch;
   color: var(--muted);
@@ -897,7 +908,8 @@ footer {
   text-decoration: none;
 }
 
-.post-link:hover .post-title {
+.post-link:hover .post-title,
+.post-link:focus-visible .post-title {
   color: var(--link);
 }
 

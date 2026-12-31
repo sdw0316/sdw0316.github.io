@@ -161,7 +161,7 @@ def page_shell(title, description):
     head = re.sub(r"<title>.*?</title>", "<title>%s</title>" % html.escape(title + " · Dowon Song"), head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(title), head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(description), head)
-    head = head.replace('<html lang="en">', '<html lang="ko">')
+    head = head.replace('<html lang="en"', '<html lang="ko"', 1)
     head = head.replace('href="/posts/" aria-current="page"', 'href="/posts/" aria-current="location"')
     return head, foot
 

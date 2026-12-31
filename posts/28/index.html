@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="blog-mode">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,13 +11,7 @@
     <meta name="twitter:card" content="summary">
     <title>네가 뭘 알아 · Dowon Song</title>
     <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles.css?v=personal-tabs">
-    <script>
-      /* Set the saved theme before the first paint, and hold transitions until the page is up,
-         so a dark-mode visitor never sees a light page fade to dark. */
-      try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
-      document.documentElement.classList.add("no-anim");
-    </script>
+    <link rel="stylesheet" href="/styles.css?v=personal-theme">
   </head>
   <body>
     <header class="personal-header">
@@ -26,13 +20,7 @@
           <a href="/#side-b">Guitar</a>
           <a href="/posts/" aria-current="location">Blog</a>
         </nav>
-        <div class="personal-actions">
-          <a class="personal-back" href="/">← Back to research</a>
-          <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
-          </button>
-        </div>
+        <a class="personal-back" href="/">← Back to research</a>
       </div>
     </header>
 
@@ -133,6 +121,5 @@
       </span>
     </footer>
     <script src="/assets/js/easter-egg.js?v=personal-tabs" defer></script>
-    <script src="/assets/js/site.js?v=personal-tabs"></script>
   </body>
 </html>
