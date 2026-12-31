@@ -238,6 +238,7 @@ def write_redirect(path, target):
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="robots" content="noindex">
     <title>Redirecting to the blog</title>
     <link rel="canonical" href="https://sdw0316.github.io{target}">
     <script>location.replace({json.dumps(target)} + location.search + location.hash);</script>
