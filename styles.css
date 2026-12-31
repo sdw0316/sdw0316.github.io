@@ -103,6 +103,50 @@ a:hover {
   gap: 18px;
 }
 
+.personal-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.personal-header .header-inner {
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-block: 4px;
+}
+
+.personal-tabs,
+.personal-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.personal-tabs a {
+  padding: 8px 2px 7px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+
+.personal-tabs a[aria-current] {
+  border-bottom-color: var(--link);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.personal-tabs a:hover {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.personal-header .personal-back {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.personal-header .personal-back:hover {
+  color: var(--text);
+}
+
 .menu-toggle {
   display: none;
 }
@@ -563,12 +607,22 @@ footer {
 
 .stage-mode {
   color-scheme: dark;
-  --bg: #141313;
-  --panel: #1b1918;
-  --text: #f3efeb;
-  --muted: #bcb3ac;
-  --border: #3a3430;
-  --link: #d9b78f;
+  --bg: #0b0908;
+  --panel: #120e0c;
+  --text: #f6efe6;
+  --muted: #b9a89a;
+  --border: #3a2a22;
+  --link: #ffb347;
+  --accent: #ff4d2e;
+  --display: "Black Han Sans", "Archivo Black", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+.stage-mode body {
+  background:
+    radial-gradient(ellipse 60% 45% at 20% 0%, rgb(255 120 40 / 22%), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 10%, rgb(255 40 80 / 16%), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
 }
 
 .stage-mode .portrait-frame {
@@ -577,13 +631,72 @@ footer {
 }
 
 .stage-mode .portrait {
+  border: 3px solid var(--link);
   border-radius: 50%;
+  box-shadow: 0 0 0 6px rgb(255 179 71 / 15%), 0 0 40px rgb(255 77 46 / 35%);
 }
 
 .stage-mode .profile {
   grid-template-columns: 180px minmax(0, 1fr);
   align-items: center;
   padding: 20px 0 10px;
+}
+
+.stage-mode h1,
+.stage-mode h2 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+.stage-mode h1 {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  font-size: 3rem;
+  line-height: 1;
+  background: linear-gradient(90deg, #ffd27a, #ff6a3d 60%, #ff2e63);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stage-mode h1 span[lang] {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 0.7em;
+}
+
+.eq i {
+  width: 5px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--link);
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+
+.eq i:nth-child(2) { animation-delay: -0.3s; }
+.eq i:nth-child(3) { animation-delay: -0.6s; }
+.eq i:nth-child(4) { animation-delay: -0.15s; }
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.3); transform-origin: bottom; }
+  50% { transform: scaleY(1); transform-origin: bottom; }
+}
+
+.stage-mode h2 {
+  font-size: 1.6rem;
+  color: var(--text);
+}
+
+.stage-mode h2::after {
+  background: linear-gradient(90deg, var(--accent), transparent);
 }
 
 .back-to-lab {
@@ -607,6 +720,7 @@ footer {
   border: 1px solid var(--border);
   border-radius: 12px;
   background: #000;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 50%);
 }
 
 .stage-video iframe {
@@ -655,16 +769,61 @@ footer {
   object-fit: cover;
   border-radius: 8px;
   border: 1px solid var(--border);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.covers a:hover img,
-.covers a:focus-visible img {
-  border-color: var(--link);
+.covers a:hover {
+  text-decoration: none;
+}
+
+.covers a:hover img {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(255 77 46 / 30%);
 }
 
 .stage-more {
   margin-top: 18px;
   font-weight: 600;
+}
+
+.stage-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 100;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+  animation: toast-in 2.6s ease forwards;
+}
+
+@keyframes toast-in {
+  0% { opacity: 0; transform: translate(-50%, 10px); }
+  10%, 85% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
+}
+
+.stage-flash body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: #fff;
+  pointer-events: none;
+  animation: flash 450ms ease-out forwards;
+}
+
+@keyframes flash {
+  from { opacity: 0.85; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq i { animation: none; }
 }
 
 @media (max-width: 640px) {
@@ -676,6 +835,10 @@ footer {
   .stage-mode .portrait-frame {
     width: 140px;
     height: 140px;
+  }
+
+  .stage-mode h1 {
+    font-size: 2.3rem;
   }
 
   .stage-desktop {
@@ -697,6 +860,7 @@ footer {
   .covers .stage-video {
     margin-bottom: 8px;
     border-radius: 8px;
+    box-shadow: none;
   }
 }
 
@@ -816,17 +980,6 @@ footer {
 .article-page {
   --inset: 32px;
   max-width: 920px;
-}
-
-.article-kicker {
-  display: inline-block;
-  margin: 4px 0 16px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.article-kicker::before {
-  content: "← ";
 }
 
 .article-head {
@@ -1116,8 +1269,7 @@ footer {
 }
 
 
-/* Phones: no menu button. Show just About and Writing on the left and the
-   theme toggle on the right; the other sections are a scroll away anyway. */
+/* The research homepage shows its primary link and theme toggle on phones. */
 @media (max-width: 640px) {
   .menu-toggle {
     display: none !important;
@@ -1163,5 +1315,142 @@ footer {
 
   .theme-toggle {
     margin-left: auto;
+  }
+}
+
+/* Easter-egg hint in the main page footer, and the code progress pill */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+/* Same color and weight as the copyright line next to it. */
+.egg-hint {
+  color: inherit;
+  cursor: default;
+}
+
+/* Plex has ↑↓ but not ←→; a monospace font keeps all eight arrows the same width. */
+.egg-hint .keys {
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+}
+
+.egg-hint .hint-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .egg-hint .hint-keys {
+    display: none;
+  }
+
+  .egg-hint .hint-touch {
+    display: inline;
+  }
+}
+
+/* Code progress: a row of keycaps */
+.egg-progress {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(6px);
+  animation: egg-rise 220ms ease-out;
+}
+
+.egg-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 34px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 600 1rem/1 ui-monospace, Consolas, "Courier New", monospace;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.egg-key.on {
+  border-color: var(--link);
+  border-bottom-width: 2px;
+  background: var(--link);
+  color: var(--bg);
+  transform: translateY(2px);
+}
+
+.egg-key.press {
+  animation: egg-press 260ms ease-out;
+}
+
+.egg-key-go {
+  margin-left: 6px;
+  min-width: 0;
+  padding: 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+.egg-key-go.ready {
+  opacity: 1;
+  border-color: var(--link);
+  color: var(--link);
+  animation: egg-blink 900ms ease-in-out infinite;
+}
+
+@keyframes egg-rise {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes egg-press {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(3px) scale(0.92); }
+  100% { transform: translateY(2px) scale(1); }
+}
+
+@keyframes egg-blink {
+  50% { transform: translateY(1px); background: color-mix(in srgb, var(--link) 18%, var(--bg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-progress,
+  .egg-key.press,
+  .egg-key-go.ready {
+    animation: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .egg-progress {
+    gap: 4px;
+    padding: 8px 8px 10px;
+  }
+
+  .egg-key {
+    min-width: 26px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+
+  .egg-key-go {
+    margin-left: 2px;
+    padding: 0 8px;
   }
 }

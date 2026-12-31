@@ -162,6 +162,7 @@ def page_shell(title, description):
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(title), head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(description), head)
     head = head.replace('<html lang="en">', '<html lang="ko">')
+    head = head.replace('href="/posts/" aria-current="page"', 'href="/posts/" aria-current="location"')
     return head, foot
 
 
@@ -181,7 +182,6 @@ def build_post(post, meta, body, newer, older):
                    if other else "<span></span>")
     return (head
             + '    <main class="article-page">\n'
-            + '      <a class="article-kicker" href="/posts/">Blog</a>\n'
             + '      <header class="article-head%s">\n' % (" has-cover" if cover_url else "")
             + ('        <img class="article-cover" src="%s" alt="">\n' % e(cover_url) if cover_url else "")
             + '        <div class="article-title">\n'

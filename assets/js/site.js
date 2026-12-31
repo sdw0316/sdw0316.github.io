@@ -20,20 +20,22 @@ themeToggle.addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = document.body.classList.toggle("nav-open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-});
+if (menuToggle && primaryNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = document.body.classList.toggle("nav-open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+  });
 
-primaryNav.addEventListener("click", (event) => {
-  if (event.target.tagName !== "A") {
-    return;
-  }
-  document.body.classList.remove("nav-open");
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Open navigation menu");
-});
+  primaryNav.addEventListener("click", (event) => {
+    if (event.target.tagName !== "A") {
+      return;
+    }
+    document.body.classList.remove("nav-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+  });
+}
 
 // Re-enable transitions once the first frame (with the right theme) is on screen.
 requestAnimationFrame(() => requestAnimationFrame(() => {
